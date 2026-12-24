@@ -11,7 +11,7 @@ app.set("views", path.join(__dirname, "views"));
 // Optional: Agar public folder mein images/css ho toh
 app.use(express.static(path.join(__dirname, "public")));
 
-// Dynamic maintenance data (yahan se text/progress easily change karein)
+// Dynamic data (yahan se text/contact details easily change karein)
 const maintenanceData = {
   brand: "cloudfair",
   statusText: "Maintenance Active",
@@ -26,7 +26,25 @@ const maintenanceData = {
   year: new Date().getFullYear(),
 };
 
-// Koi bhi page, route, ya HTTP method (GET/POST/etc.) aaye -> yahi maintenance page dikhao
+const developerData = {
+  brand: "cloudfair",
+  devName: "Sovik",
+  role: "Lead Developer / Technical Support",
+  email: "support@cloudfair.example",
+  phone: "+91 00000 00000", // Apna actual number ya WhatsApp link yahan dalein
+  whatsapp: "https://wa.me/910000000000",
+  year: new Date().getFullYear(),
+};
+
+// Admin routes (/admin ya /admin/kuch-bhi) -> Contact Developer page
+app.use("/admin", (req, res) => {
+  res.status(503).render("contact-developer", {
+    ...developerData,
+    requestedPath: req.originalUrl,
+  });
+});
+
+// Baaki sabhi User routes (/, /about, /login, etc.) -> Maintenance page
 app.use((req, res) => {
   res.status(503).render("maintenance", {
     ...maintenanceData,
@@ -35,5 +53,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Maintenance server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
